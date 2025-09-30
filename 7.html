@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>時代峰峻周邊專賣店</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", Arial, sans-serif;
+      background-color: #fff8dc;
+      color: #333;
+    }
+    header {
+      background: #333;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      letter-spacing: 2px;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #555;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    nav a:hover {
+      background: #ffcc66;
+      color: #333;
+      border-radius: 6px;
+    }
+    section {
+      display: none;
+      padding: 40px;
+      animation: fadeIn 0.8s;
+    }
+    section.active {
+      display: block;
+    }
+    h2 { color: #444; margin-bottom: 20px; }
+    p, li { line-height: 1.8; }
+    ul { text-align: left; display: inline-block; }
+    table { margin: 20px auto; border-collapse: collapse; width: 80%; }
+    table, th, td { border: 1px solid #999; }
+    th, td { padding: 12px; text-align: center; }
+    th { background: #ffcc66; }
+    .product { border:1px solid #ccc; padding:10px; margin:10px; display:inline-block; width:220px; text-align:center; background:#fff; border-radius:10px; }
+    button { background:#333; color:white; border:none; padding:8px 12px; cursor:pointer; border-radius:5px; margin-top:8px; }
+    button:hover { background:#ffcc66; color:#333; }
+    .cart { margin-top:20px; padding:15px; border:1px solid #ccc; background:#fff; border-radius:10px; }
+    details { margin:10px auto; width:80%; text-align:left; background:white; border:1px solid #ccc; border-radius:6px; padding:10px; cursor:pointer; }
+    details summary { font-weight:bold; }
+    form { max-width:500px; margin:auto; display:flex; flex-direction:column; gap:15px; }
+    input, textarea, button { padding:10px; border:1px solid #aaa; border-radius:6px; font-size:16px; }
+    @keyframes fadeIn { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+    footer { background:#333; color:#fff; padding:15px; text-align:center; margin-top:40px; }
+  </style>
+</head>
+<body>
+  <header>🌟 時代峰峻周邊專賣店 🌟</header>
+  <nav>
+    <a onclick="showPage('home')">首頁</a>
+    <a onclick="showPage('products')">周邊商品</a>
+    <a onclick="showPage('news')">最新消息</a>
+    <a onclick="showPage('about')">團體介紹</a>
+    <a onclick="showPage('faq')">常見問題</a>
+    <a onclick="showPage('contact')">聯絡我們</a>
+    <a onclick="showPage('feedback')">留言回饋</a>
+  </nav>
+
+  <!-- 首頁 -->
+  <section id="home" class="active">
+    <h2>歡迎來到時代峰峻周邊專賣店</h2>
+    <p>最新最全的時代峰峻旗下偶像周邊商品，粉絲收藏首選！</p>
+    <ul>
+      <li>🎶 TFBOYS 經典專輯</li>
+      <li>🌟 TNT 時代少年團限量小卡</li>
+      <li>🔥 TOP 登陸少年團演唱會周邊</li>
+      <li>💎 TF 四代預售商品</li>
+    </ul>
+  </section>
+
+  <!-- 周邊商品 -->
+  <section id="products">
+    <h2>周邊商品列表</h2>
+
+    <div class="product">
+      <h3>TFBOYS 專輯</h3>
+      <p>NT$480</p>
+      <button onclick="addToCart('TFBOYS 專輯',480)">加入購物車</button>
+    </div>
+    <div class="product">
+      <h3>TNT 小卡套組</h3>
+      <p>NT$250</p>
+      <button onclick="addToCart('TNT 小卡套組',250)">加入購物車</button>
+    </div>
+    <div class="product">
+      <h3>TOP 應援手幅</h3>
+      <p>NT$300</p>
+      <button onclick="addToCart('TOP 應援手幅',300)">加入購物車</button>
+    </div>
+    <div class="product">
+      <h3>TF 四代周邊</h3>
+      <p>NT$520</p>
+      <button onclick="addToCart('TF 四代周邊',520)">加入購物車</button>
+    </div>
+    <div class="product">
+      <h3>TFBOYS 明信片套組</h3>
+      <p>NT$200</p>
+      <button onclick="addToCart('TFBOYS 明信片套組',200)">加入購物車</button>
+    </div>
+    <div class="product">
+      <h3>TNT 應援燈</h3>
+      <p>NT$800</p>
+      <button onclick="addToCart('TNT 應援燈',800)">加入購物車</button>
+    </div>
+
+    <div class="cart">
+      <h3>🛒 購物車</h3>
+      <div id="cart-list"></div>
+      <p><b>總金額: NT$ <span id="total-price">0</span></b></p>
+      <button onclick="clearCart()">清空購物車</button>
+    </div>
+  </section>
+
+  <!-- 最新消息 -->
+  <section id="news">
+    <h2>最新消息</h2>
+    <p>📢 TFBOYS 十週年紀念演唱會周邊即將發售！</p>
+    <p>📢 TNT 新專輯預購活動火熱進行中！</p>
+    <p>📢 TOP 首次見面會將於 12 月舉辦！</p>
+  </section>
+
+  <!-- 團體介紹 -->
+  <section id="about">
+    <h2>團體介紹</h2>
+    <ul>
+      <li><b>TFBOYS：</b>王俊凱、王源、易烊千璽</li>
+      <li><b>TNT 時代少年團：</b>馬嘉祺、丁程鑫、宋亞軒、劉耀文、張真源、嚴浩翔、賀峻霖</li>
+      <li><b>TOP 登陸少年團：</b>朱志鑫 等</li>
+      <li><b>TF 四代：</b>新一代練習生團體</li>
+    </ul>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <h2>常見問題 (FAQ)</h2>
+    <details><summary>如何購買商品？</summary><p>您可以透過本網站下單，或到官方授權店鋪購買。</p></details>
+    <details><summary>是否支援海外配送？</summary><p>目前支援台灣本島，海外配送即將開放。</p></details>
+    <details><summary>付款方式有哪些？</summary><p>支援信用卡、轉帳、超商取貨付款。</p></details>
+  </section>
+
+  <!-- 聯絡我們 -->
+  <section id="contact">
+    <h2>聯絡我們</h2>
+    <p>Email: service@tfstore.com</p>
+    <p>電話: 02-1234-5678</p>
+    <p>地址: 台北市信義區XX路100號</p>
+  </section>
+
+  <!-- 留言回饋 -->
+  <section id="feedback">
+    <h2>留言回饋</h2>
+    <form onsubmit="submitFeedback(event)">
+      <input type="text" id="fb-name" placeholder="您的姓名" required>
+      <input type="email" id="fb-email" placeholder="您的Email" required>
+      <textarea id="fb-message" rows="5" placeholder="請輸入您的建議或留言..." required></textarea>
+      <button type="submit">送出</button>
+    </form>
+    <div id="feedback-list"></div>
+  </section>
+
+  <footer>© 2025 時代峰峻周邊專賣店</footer>
+
+  <script>
+    // 分頁切換
+    function showPage(pageId){
+      document.querySelectorAll("section").forEach(sec=>sec.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+      if(pageId==="products") renderCart();
+    }
+
+    // 購物車
+    let cart = JSON.parse(localStorage.getItem("cart"))||[];
+    function addToCart(name,price){
+      cart.push({name,price});
+      localStorage.setItem("cart",JSON.stringify(cart));
+      alert(name+" 已加入購物車");
+      renderCart();
+    }
+    function renderCart(){
+      const list = document.getElementById("cart-list");
+      if(!list) return;
+      list.innerHTML="";
+      let total=0;
+      cart.forEach(item=>{total+=item.price; let div=document.createElement("div"); div.textContent=`${item.name} - NT$ ${item.price}`; list.appendChild(div);});
+      document.getElementById("total-price").textContent=total;
+    }
+    function clearCart(){cart=[]; localStorage.setItem("cart",JSON.stringify(cart)); renderCart();}
+
+    // 留言回饋
+    function submitFeedback(e){
+      e.preventDefault();
+      const name=document.getElementById("fb-name").value;
+      const email=document.getElementById("fb-email").value;
+      const msg=document.getElementById("fb-message").value;
+      const div=document.createElement("div");
+      div.innerHTML=`<p><b>${name}</b> (${email}) : ${msg}</p><hr>`;
+      document.getElementById("feedback-list").appendChild(div);
+      document.getElementById("fb-name").value="";
+      document.getElementById("fb-email").value="";
+      document.getElementById("fb-message").value="";
+    }
+  </script>
+</body>
+</html>
